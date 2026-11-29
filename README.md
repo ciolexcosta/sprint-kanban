@@ -1,7 +1,7 @@
 # sprint-kanban
 Sistema desktop em C# de gerenciamento ágil que combina quadros Kanban, limites de WIP (Work in Progress) e ciclos de Sprint com 4 templates prontos para foco individual ou pequenas equipes.
 
-[![License: CC0-1.0](https://shields.io)](http://creativecommons.org)
+[[License: CC0-1.0](https://shields.io)](http://creativecommons.org)
 
 
 # 📋 Meu Kanban Sprint
