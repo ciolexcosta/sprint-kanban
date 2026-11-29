@@ -3,6 +3,7 @@ Sistema desktop em C# de gerenciamento ágil que combina quadros Kanban, limites
 
 [![License: CC0-1.0](https://shields.io)](http://creativecommons.org)
 
+
 # 📋 Meu Kanban Sprint
 
 Um sistema desktop leve e objetivo desenvolvido em **C#** para gerenciamento pessoal e de pequenas equipes. O projeto une a visualização contínua e o controle de limite de tarefas simultâneas (**WIP - Work in Progress**) do **Kanban** com ciclos de entrega organizados (**Sprints**) do **Scrum**.
