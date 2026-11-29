@@ -66,5 +66,6 @@ Ao iniciar um novo quadro, o usuário pode selecionar um dos 4 templates pré-co
 
 ## 📄 Licença
 
-Este projeto é dedicado ao **Domínio Público** sob a licença [CC0 1.0 Universal](https://creativecommons.org). Você pode copiar, modificar, distribuir e usar o código livremente, inclusive para fins comerciais, sem precisar pedir permissão.
+Este projeto é dedicado ao **Domínio Público** sob a licença [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
+ Você pode copiar, modificar, distribuir e usar o código livremente, inclusive para fins comerciais, sem precisar pedir permissão.
 
