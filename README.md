@@ -57,7 +57,7 @@ Ao iniciar um novo quadro, o usuário pode selecionar um dos 4 templates pré-co
 
 1. Clone este repositório:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/ciolexcosta/sprint-kanban
    ```
 2. Abra a solução (`.sln`) no **Visual Studio** ou **JetBrains Rider**.
 3. Compile e execute o projeto (`F5`).
