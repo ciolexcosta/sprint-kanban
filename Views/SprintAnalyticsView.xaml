@@ -1,0 +1,391 @@
+<UserControl x:Class="MeuKanbanSprint.Views.SprintAnalyticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="750" d:DesignWidth="1200"
+             Background="{DynamicResource AppBackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="36,24,36,32">
+            <Grid.RowDefinitions>
+                <!-- Row 0: Top Header -->
+                <RowDefinition Height="Auto" />
+                <!-- Row 1: KPI Cards Row -->
+                <RowDefinition Height="Auto" />
+                <!-- Row 2: Main Panels Row -->
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- ========================================== -->
+            <!-- 1. BARRA SUPERIOR                          -->
+            <!-- ========================================== -->
+            <Grid Grid.Row="0" Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left: Back Button + Title -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnBackToBoard" 
+                            Content="← Voltar ao Quadro" 
+                            Style="{StaticResource SecondaryWhiteButton}"
+                            Padding="12,7"
+                            FontSize="13"
+                            Margin="0,0,16,0"
+                            Click="BtnBackToBoard_Click" />
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Relatório de Feitos (Sprint)" 
+                                   FontSize="24" 
+                                   FontWeight="Bold" 
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock x:Name="TxtReportProjectName"
+                                   Text=""
+                                   FontSize="12"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                   Margin="0,2,12,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Right: Sprint Dropdown + Export Buttons -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox x:Name="CmbSprintSelector" 
+                              Height="38" 
+                              MinWidth="230"
+                              VerticalContentAlignment="Center" 
+                              Padding="10,6"
+                              FontSize="13"
+                              Margin="0,0,10,0"
+                              SelectionChanged="CmbSprintSelector_SelectionChanged" />
+
+                    <Button x:Name="BtnExportReport" 
+                            Content="Exportar HTML" 
+                            ToolTip="Exportar relatório completo e detalhado em HTML (pronto para impressão/PDF)"
+                            Style="{StaticResource PrimaryGreenButton}"
+                            Padding="14,8"
+                            FontSize="13"
+                            Margin="0,0,8,0"
+                            Click="BtnExportReport_Click" />
+
+                    <Button x:Name="BtnExportCsv" 
+                            Content="CSV" 
+                            ToolTip="Exportar tabela resumida em formato CSV (Excel)"
+                            Style="{StaticResource SecondaryWhiteButton}"
+                            Padding="12,8"
+                            FontSize="13"
+                            Click="BtnExportCsv_Click" />
+                </StackPanel>
+            </Grid>
+
+            <!-- ========================================== -->
+            <!-- 2. LINHA DE KPIS (3 CARDS COLORIDOS)       -->
+            <!-- ========================================== -->
+            <Grid Grid.Row="1" Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Card 1: Total Concluído -->
+                <Border Grid.Column="0" 
+                        Background="{DynamicResource Kpi1BgBrush}" 
+                        BorderBrush="{DynamicResource KpiCardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12" 
+                        Padding="20,16,20,16">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="12" ShadowDepth="2" Direction="270" Opacity="0.1" Color="{DynamicResource ShadowColor}" />
+                    </Border.Effect>
+                    <TextBlock x:Name="TxtKpiTotalCompleted"
+                               Text="Total Concluído: 12 tarefas" 
+                               FontSize="17" 
+                               FontWeight="Bold" 
+                               Foreground="{DynamicResource Kpi1FgBrush}" 
+                               HorizontalAlignment="Center" 
+                               VerticalAlignment="Center" />
+                </Border>
+
+                <!-- Card 2: Taxa de Entrega -->
+                <Border Grid.Column="2" 
+                        Background="{DynamicResource Kpi2BgBrush}" 
+                        BorderBrush="{DynamicResource KpiCardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12" 
+                        Padding="20,16,20,16">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="12" ShadowDepth="2" Direction="270" Opacity="0.1" Color="{DynamicResource ShadowColor}" />
+                    </Border.Effect>
+                    <TextBlock x:Name="TxtKpiDeliveryRate"
+                               Text="Taxa de Entrega da Sprint: 92%" 
+                               FontSize="17" 
+                               FontWeight="Bold" 
+                               Foreground="{DynamicResource Kpi2FgBrush}" 
+                               HorizontalAlignment="Center" 
+                               VerticalAlignment="Center" />
+                </Border>
+
+                <!-- Card 3: Tempo Médio -->
+                <Border Grid.Column="4" 
+                        Background="{DynamicResource Kpi3BgBrush}" 
+                        BorderBrush="{DynamicResource KpiCardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12" 
+                        Padding="20,16,20,16">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="12" ShadowDepth="2" Direction="270" Opacity="0.1" Color="{DynamicResource ShadowColor}" />
+                    </Border.Effect>
+                    <TextBlock x:Name="TxtKpiAverageTime"
+                               Text="Tempo Médio por Tarefa: 1,4 dias" 
+                               FontSize="17" 
+                               FontWeight="Bold" 
+                               Foreground="{DynamicResource Kpi3FgBrush}" 
+                               HorizontalAlignment="Center" 
+                               VerticalAlignment="Center" />
+                </Border>
+            </Grid>
+
+            <!-- ========================================== -->
+            <!-- 3. CORPO PRINCIPAL (2 PAINÉIS LADO A LADO) -->
+            <!-- ========================================== -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <!-- Painel Esquerdo: 65% da largura -->
+                    <ColumnDefinition Width="65*" />
+                    <ColumnDefinition Width="18" />
+                    <!-- Painel Direito: 35% da largura -->
+                    <ColumnDefinition Width="35*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- PAINEL ESQUERDO: TAREFAS CONCLUÍDAS -->
+                <Border Grid.Column="0" 
+                        Background="{DynamicResource SurfaceBrush}" 
+                        CornerRadius="12" 
+                        BorderBrush="{DynamicResource BorderSubtleBrush}" 
+                        BorderThickness="1" 
+                        Padding="24,20,24,20">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="16" ShadowDepth="2" Direction="270" Opacity="0.08" Color="{DynamicResource ShadowColor}" />
+                    </Border.Effect>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" 
+                                   Text="Tarefas Concluídas" 
+                                   FontSize="18" 
+                                   FontWeight="Bold" 
+                                   Foreground="{DynamicResource TextPrimaryBrush}" 
+                                   Margin="0,0,0,16" />
+
+                        <Grid Grid.Row="1" x:Name="GridCompletedTableHeaders" Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2.5*" />
+                                <ColumnDefinition x:Name="ColHeaderSprint" Width="0" />
+                                <ColumnDefinition Width="0.95*" />
+                                <ColumnDefinition Width="0.95*" />
+                                <ColumnDefinition Width="0.85*" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="Tarefas Concluídas" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="1" x:Name="TxtHeaderSprint" Text="Sprint" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Visibility="Collapsed" />
+                            <TextBlock Grid.Column="2" Text="Início" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="3" Text="Término" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Grid.Column="4" Text="Tempo Total" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </Grid>
+
+                        <Border Grid.Row="2"
+                                x:Name="BorderEmptyCompletedTasks"
+                                Background="{DynamicResource SurfaceAltBrush}"
+                                BorderBrush="{DynamicResource BorderCardBrush}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="24,36"
+                                Margin="0,6,0,0"
+                                Visibility="Collapsed">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock Text="📋" FontSize="28" HorizontalAlignment="Center" Margin="0,0,0,8" />
+                                <TextBlock Text="Nenhuma tarefa concluída nesta sprint ainda."
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                           HorizontalAlignment="Center" />
+                                <TextBlock Text="Mova cartões para a coluna Feito / Concluído no quadro Kanban para acompanhar entregas e tempos aqui."
+                                           FontSize="12"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           TextWrapping="Wrap"
+                                           TextAlignment="Center"
+                                           Margin="0,6,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <ItemsControl Grid.Row="2" x:Name="ItemsCompletedTasks">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2.5*" />
+                                            <ColumnDefinition Width="{Binding SprintColumnWidth}" />
+                                            <ColumnDefinition Width="0.95*" />
+                                            <ColumnDefinition Width="0.95*" />
+                                            <ColumnDefinition Width="0.85*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0" 
+                                                Background="{Binding CardColor}" 
+                                                CornerRadius="5" 
+                                                Padding="8,5,8,5" 
+                                                Margin="0,0,12,0" 
+                                                HorizontalAlignment="Left">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock Grid.Column="0"
+                                                           Text="{Binding Title}" 
+                                                           FontSize="12" 
+                                                           FontWeight="SemiBold" 
+                                                           Foreground="{Binding CardForeground}" 
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding Title}"
+                                                           VerticalAlignment="Center" 
+                                                           Margin="0,0,8,0" />
+
+                                                <Border Grid.Column="1"
+                                                        Background="{Binding PriorityBadgeBg}" 
+                                                        CornerRadius="3" 
+                                                        Padding="5,1,5,1" 
+                                                        VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding PriorityText}" 
+                                                               FontSize="10" 
+                                                               FontWeight="Bold" 
+                                                               Foreground="{Binding PriorityBadgeFg}" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Grid.Column="1"
+                                                Background="{DynamicResource SprintPillBgBrush}"
+                                                BorderBrush="{DynamicResource SprintPillBorderBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="5"
+                                                Padding="7,2,7,2"
+                                                Margin="0,0,8,0"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Center"
+                                                Visibility="{Binding SprintColumnVisibility}">
+                                            <TextBlock Text="{Binding SprintName}"
+                                                       FontSize="11"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource SprintPillFgBrush}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       MaxWidth="105" />
+                                        </Border>
+
+                                        <TextBlock Grid.Column="2" 
+                                                   Text="{Binding StartTimeFormatted}" 
+                                                   FontSize="12" 
+                                                   Foreground="{DynamicResource TextSecondaryBrush}" 
+                                                   VerticalAlignment="Center" />
+
+                                        <TextBlock Grid.Column="3" 
+                                                   Text="{Binding EndTimeFormatted}" 
+                                                   FontSize="12" 
+                                                   Foreground="{DynamicResource TextSecondaryBrush}" 
+                                                   VerticalAlignment="Center" />
+
+                                        <TextBlock Grid.Column="4" 
+                                                   Text="{Binding TotalDurationFormatted}" 
+                                                   FontSize="12" 
+                                                   FontWeight="SemiBold" 
+                                                   Foreground="{DynamicResource TextPrimaryBrush}" 
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+
+                <!-- PAINEL DIREITO: ENTREGAS POR PRIORIDADE -->
+                <Border Grid.Column="2" 
+                        Background="{DynamicResource SurfaceBrush}" 
+                        CornerRadius="12" 
+                        BorderBrush="{DynamicResource BorderSubtleBrush}" 
+                        BorderThickness="1" 
+                        Padding="24,20,24,20">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="16" ShadowDepth="2" Direction="270" Opacity="0.08" Color="{DynamicResource ShadowColor}" />
+                    </Border.Effect>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" 
+                                   Text="Entregas por Prioridade" 
+                                   FontSize="18" 
+                                   FontWeight="Bold" 
+                                   Foreground="{DynamicResource TextPrimaryBrush}" 
+                                   Margin="0,0,0,32" />
+
+                        <Grid Grid.Row="1" VerticalAlignment="Top">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="65" />
+                                <ColumnDefinition Width="2" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="52" />
+                                <RowDefinition Height="52" />
+                                <RowDefinition Height="52" />
+                                <RowDefinition Height="52" />
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Column="1" Grid.RowSpan="4" Background="{DynamicResource ChartAxisBrush}" Width="1.5" HorizontalAlignment="Left" />
+
+                            <TextBlock Grid.Column="0" Grid.Row="0" Text="Alta" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="2" Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                <Border x:Name="BarAlta" Background="{DynamicResource ChartAltaBrush}" Height="26" Width="0" CornerRadius="5" />
+                                <TextBlock x:Name="TxtCountAlta" Text="0" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="0" Grid.Row="1" Text="Média" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="2" Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                <Border x:Name="BarMedia" Background="{DynamicResource ChartMediaBrush}" Height="26" Width="0" CornerRadius="5" />
+                                <TextBlock x:Name="TxtCountMedia" Text="0" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="0" Grid.Row="2" Text="Baixa" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="2" Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                <Border x:Name="BarBaixa" Background="{DynamicResource ChartBaixaBrush}" Height="26" Width="0" CornerRadius="5" />
+                                <TextBlock x:Name="TxtCountBaixa" Text="0" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="0" Grid.Row="3" Text="Crítica" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="2" Grid.Row="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                <Border x:Name="BarCritica" Background="{DynamicResource ChartCriticaBrush}" Height="26" Width="0" CornerRadius="5" />
+                                <TextBlock x:Name="TxtCountCritica" Text="0" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

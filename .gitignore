@@ -1,0 +1,31 @@
+# Build outputs & published binaries
+bin/
+obj/
+Alpha/
+publish/
+
+# Cleanup / temporary folders
+dispensar/
+
+# Visual Studio & IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+
+# Local project data & temporary test artifacts
+*.kanban
+test_*.png
+test_*.html
+test_*.pdf
+scale_max_*.png
+tron_*.png
+raw_step*.png
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

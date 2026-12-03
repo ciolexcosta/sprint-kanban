@@ -1,0 +1,167 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ========================================================= -->
+    <!-- MODO ESCURO (DARK THEME) — TOKENS SEMÂNTICOS              -->
+    <!-- ========================================================= -->
+
+    <!-- Backgrounds & Surfaces -->
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#0F141C" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#171F2C" />
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#1E293B" />
+    <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="#1C2636" />
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#263449" />
+    <SolidColorBrush x:Key="SurfacePressedBrush" Color="#314159" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#111824" />
+    <SolidColorBrush x:Key="ModalBackdropBrush" Color="#A6020617" />
+    <SolidColorBrush x:Key="DialogFooterBgBrush" Color="#131A26" />
+
+    <!-- Borders -->
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#2C3A4F" />
+    <SolidColorBrush x:Key="BorderCardBrush" Color="#283548" />
+    <SolidColorBrush x:Key="BorderHoverBrush" Color="#475569" />
+    <SolidColorBrush x:Key="DialogFooterBorderBrush" Color="#243044" />
+
+    <!-- Typography -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F1F5F9" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#CBD5E1" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#94A3B8" />
+    <SolidColorBrush x:Key="TextPlaceholderBrush" Color="#64748B" />
+    <SolidColorBrush x:Key="AccentLinkBrush" Color="#60A5FA" />
+
+    <!-- Brand & Badges -->
+    <SolidColorBrush x:Key="LogoBackgroundBrush" Color="#10B981" />
+    <SolidColorBrush x:Key="BadgeBgBrush" Color="#263347" />
+    <SolidColorBrush x:Key="BadgeFgBrush" Color="#CBD5E1" />
+    <SolidColorBrush x:Key="VersionBadgeBgBrush" Color="#0E3326" />
+    <SolidColorBrush x:Key="VersionBadgeBorderBrush" Color="#1A5C44" />
+    <SolidColorBrush x:Key="VersionBadgeFgBrush" Color="#34D399" />
+
+    <!-- Semantic / Status Panels -->
+    <SolidColorBrush x:Key="InfoIconBgBrush" Color="#172A45" />
+    <SolidColorBrush x:Key="InfoIconBorderBrush" Color="#284B7A" />
+    <SolidColorBrush x:Key="InfoPillBgBrush" Color="#132B40" />
+    <SolidColorBrush x:Key="InfoPillBorderBrush" Color="#1E4970" />
+    <SolidColorBrush x:Key="InfoPillFgBrush" Color="#7DD3FC" />
+
+    <SolidColorBrush x:Key="SprintActiveBannerBgBrush" Color="#0E2E24" />
+    <SolidColorBrush x:Key="SprintActiveBannerBorderBrush" Color="#1A5441" />
+    <SolidColorBrush x:Key="SprintActiveBannerFgBrush" Color="#6EE7B7" />
+    <SolidColorBrush x:Key="SprintReadyBannerBgBrush" Color="#152642" />
+    <SolidColorBrush x:Key="SprintReadyBannerBorderBrush" Color="#264575" />
+    <SolidColorBrush x:Key="SprintReadyBannerFgBrush" Color="#93C5FD" />
+
+    <SolidColorBrush x:Key="SprintSelectedPanelBgBrush" Color="#10251F" />
+    <SolidColorBrush x:Key="SprintSelectedPanelBorderBrush" Color="#1D4A3A" />
+    <SolidColorBrush x:Key="SprintSelectedTitleBrush" Color="#6EE7B7" />
+    <SolidColorBrush x:Key="SprintCountBadgeBgBrush" Color="#143B2D" />
+    <SolidColorBrush x:Key="SprintCountBadgeFgBrush" Color="#34D399" />
+
+    <SolidColorBrush x:Key="SprintPillBgBrush" Color="#1E2949" />
+    <SolidColorBrush x:Key="SprintPillBorderBrush" Color="#374B80" />
+    <SolidColorBrush x:Key="SprintPillFgBrush" Color="#A5B4FC" />
+
+    <SolidColorBrush x:Key="WipAlertBgBrush" Color="#3B141A" />
+    <SolidColorBrush x:Key="WipAlertFgBrush" Color="#FCA5A5" />
+    <SolidColorBrush x:Key="ColumnDragValidBrush" Color="#182942" />
+    <SolidColorBrush x:Key="ColumnDragFullBrush" Color="#33161B" />
+
+    <SolidColorBrush x:Key="DeleteHoverBgBrush" Color="#3B141A" />
+    <SolidColorBrush x:Key="DeleteHoverBorderBrush" Color="#7F1D1D" />
+    <SolidColorBrush x:Key="DeletePressedBgBrush" Color="#521B23" />
+
+    <!-- Toggle & Chart -->
+    <SolidColorBrush x:Key="ToggleTrackOffBrush" Color="#334155" />
+    <SolidColorBrush x:Key="ChartAxisBrush" Color="#334155" />
+    <SolidColorBrush x:Key="DotInactiveBrush" Color="#334155" />
+    <SolidColorBrush x:Key="NoSprintTextBrush" Color="#FBBF24" />
+
+    <!-- Shadow Color -->
+    <Color x:Key="ShadowColor">#000000</Color>
+
+    <!-- Font Family -->
+    <FontFamily x:Key="AppFontFamily">Segoe UI, Inter, Aptos, sans-serif</FontFamily>
+
+    <!-- Primary & Danger Action Buttons -->
+    <SolidColorBrush x:Key="PrimaryBtnBgBrush" Color="#10B981" />
+    <SolidColorBrush x:Key="PrimaryBtnHoverBrush" Color="#059669" />
+    <SolidColorBrush x:Key="PrimaryBtnPressedBrush" Color="#047857" />
+    <SolidColorBrush x:Key="PrimaryBtnFgBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="PrimaryBtnBorderBrush" Color="#10B981" />
+
+    <SolidColorBrush x:Key="DangerBtnBgBrush" Color="#EF4444" />
+    <SolidColorBrush x:Key="DangerBtnHoverBrush" Color="#DC2626" />
+    <SolidColorBrush x:Key="DangerBtnPressedBrush" Color="#B91C1C" />
+    <SolidColorBrush x:Key="DangerBtnFgBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="DangerBtnBorderBrush" Color="#EF4444" />
+
+    <!-- Home Template Cards -->
+    <SolidColorBrush x:Key="TemplateCardBorderBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="Template1BgBrush" Color="#5BBA6F" />
+    <SolidColorBrush x:Key="Template1TitleBrush" Color="#0D3820" />
+    <SolidColorBrush x:Key="Template1SubBrush" Color="#144827" />
+    <SolidColorBrush x:Key="Template1BtnBgBrush" Color="#248240" />
+    <SolidColorBrush x:Key="Template1BtnFgBrush" Color="#FFFFFF" />
+
+    <SolidColorBrush x:Key="Template2BgBrush" Color="#85B7FB" />
+    <SolidColorBrush x:Key="Template2TitleBrush" Color="#122C5C" />
+    <SolidColorBrush x:Key="Template2SubBrush" Color="#173772" />
+    <SolidColorBrush x:Key="Template2BtnBgBrush" Color="#326FD2" />
+    <SolidColorBrush x:Key="Template2BtnFgBrush" Color="#FFFFFF" />
+
+    <SolidColorBrush x:Key="Template3BgBrush" Color="#FCA742" />
+    <SolidColorBrush x:Key="Template3TitleBrush" Color="#502004" />
+    <SolidColorBrush x:Key="Template3SubBrush" Color="#632907" />
+    <SolidColorBrush x:Key="Template3BtnBgBrush" Color="#DA6405" />
+    <SolidColorBrush x:Key="Template3BtnFgBrush" Color="#FFFFFF" />
+
+    <SolidColorBrush x:Key="Template4BgBrush" Color="#284255" />
+    <SolidColorBrush x:Key="Template4TitleBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Template4SubBrush" Color="#CBD5E1" />
+    <SolidColorBrush x:Key="Template4BtnBgBrush" Color="#192A37" />
+    <SolidColorBrush x:Key="Template4BtnFgBrush" Color="#FFFFFF" />
+
+    <!-- Analytics KPI & Chart Tokens -->
+    <SolidColorBrush x:Key="KpiCardBorderBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="Kpi1BgBrush" Color="#56B97E" />
+    <SolidColorBrush x:Key="Kpi1FgBrush" Color="#0D3820" />
+    <SolidColorBrush x:Key="Kpi2BgBrush" Color="#58A5E0" />
+    <SolidColorBrush x:Key="Kpi2FgBrush" Color="#0D3056" />
+    <SolidColorBrush x:Key="Kpi3BgBrush" Color="#F7D154" />
+    <SolidColorBrush x:Key="Kpi3FgBrush" Color="#523604" />
+
+    <SolidColorBrush x:Key="ChartAltaBrush" Color="#EF4444" />
+    <SolidColorBrush x:Key="ChartMediaBrush" Color="#EAB308" />
+    <SolidColorBrush x:Key="ChartBaixaBrush" Color="#10B981" />
+    <SolidColorBrush x:Key="ChartCriticaBrush" Color="#8B5CF6" />
+
+    <SolidColorBrush x:Key="LogoBarBrush" Color="#FFFFFF" />
+
+    <!-- Selected Tab & WIP Chip Tokens -->
+    <SolidColorBrush x:Key="TabSelectedBgBrush" Color="#10B981" />
+    <SolidColorBrush x:Key="TabSelectedBorderBrush" Color="#059669" />
+    <SolidColorBrush x:Key="TabSelectedFgBrush" Color="#FFFFFF" />
+
+    <SolidColorBrush x:Key="WipChipBgBrush" Color="#FEF3C7" />
+    <SolidColorBrush x:Key="WipChipBorderBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="WipChipFgBrush" Color="#B45309" />
+    <SolidColorBrush x:Key="WipAlertBorderBrush" Color="#EF4444" />
+    <SolidColorBrush x:Key="RequiredAsteriskBrush" Color="#EF4444" />
+
+    <!-- Priority Pills, Toggle Switch & Utility Accents -->
+    <SolidColorBrush x:Key="PrioAltaBgBrush" Color="#EF4444" />
+    <SolidColorBrush x:Key="PrioMediaBgBrush" Color="#EAB308" />
+    <SolidColorBrush x:Key="PrioBaixaBgBrush" Color="#10B981" />
+    <SolidColorBrush x:Key="PrioCriticaBgBrush" Color="#8B5CF6" />
+    <SolidColorBrush x:Key="PrioPillFgBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="PrioPillBorderBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="PrioPillSelectedOverlayBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="PrioPillSelectedFgBrush" Color="#FFFFFF" />
+
+    <SolidColorBrush x:Key="ToggleTrackOnBrush" Color="#EF4444" />
+    <SolidColorBrush x:Key="ToggleTextOnBrush" Color="#EF4444" />
+    <SolidColorBrush x:Key="ToggleThumbOffBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="ToggleThumbOnBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="DeleteHoverFgBrush" Color="#EF4444" />
+    <SolidColorBrush x:Key="TextSelectionBrush" Color="#10B981" />
+</ResourceDictionary>
